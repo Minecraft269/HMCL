@@ -38,6 +38,8 @@ jobs:
           else
             git checkout -b "bot/update-contributors-$(date -u +%Y%m%d%H%M%S)"
           fi
+          # The bot branch may be stale; always run the script from the triggering commit.
+          git checkout "${{ github.sha }}" -- .github/scripts/update-contributors.js
 
       - name: Update contributor count
         id: update

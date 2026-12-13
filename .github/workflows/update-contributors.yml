@@ -24,8 +24,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           head=$(gh pr list --repo "${{ github.repository }}" --state open \
-            --json headRefName,author \
-            --jq '.[] | select(.author.login == "github-actions[bot]" and (.headRefName | startswith("bot/update-contributors"))) | .headRefName' \
+            --json headRefName \
+            --jq '.[] | select(.headRefName | startswith("bot/update-contributors")) | .headRefName' \
             | head -n1)
           echo "head=$head" >> "$GITHUB_OUTPUT"
 

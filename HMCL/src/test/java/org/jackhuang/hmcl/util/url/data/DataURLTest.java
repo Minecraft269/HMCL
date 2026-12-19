@@ -93,3 +93,5 @@ public final class DataURLTest {
                 () -> new URL(null, "data:text/plain", new DataURLHandle()).openConnection());
     }
 }
+// demo: trigger Check Codes path filter
+
